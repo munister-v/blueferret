@@ -33,8 +33,8 @@ rsync -az \
   --exclude='.git' --exclude='.DS_Store' --exclude='*.bak*' --exclude='/scratch*' --exclude='/.deployed-server.sha' \
   -e "$SSH" ./ "$VPS:$REMOTE/"
 
-echo "→ Restarting pm2 process"
-$SSH "$VPS" "cd $REMOTE && npm install --production --silent && pm2 restart blueferret-admin"
+echo "→ Restarting the service"
+$SSH "$VPS" "cd $REMOTE && npm install --production --silent && systemctl restart blueferret-admin"
 echo "$local_sha" > "$SHA_FILE"
 
 # Smoke check: the catalog page must load, link to a chunk that exists, and show a collected sum.

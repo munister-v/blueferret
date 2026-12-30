@@ -44,10 +44,10 @@ if [ $DO_SERVER = 1 ]; then
   eval $RS $DRY --itemize-changes "$HERE/server.js" "$HERE/package.json" "$HERE/package-lock.json" "$VPS:$ADMIN/"
   eval $RS $DRY --itemize-changes "$HERE/src/" "$VPS:$ADMIN/src/"
   if [ $APPLY = 1 ]; then
-    remote "cd $ADMIN && node --check server.js && npm install --omit=dev --silent && pm2 restart blueferret-admin --update-env"
+    remote "cd $ADMIN && node --check server.js && npm install --omit=dev --silent && systemctl restart blueferret-admin"
     sleep 3
     echo -n "status: "; remote "curl -s -m 5 http://127.0.0.1:4100/api/mono/status"; echo
-    echo "rollback: ssh ... 'cp -a $BAK/admin/* $ADMIN/ && pm2 restart blueferret-admin'"
+    echo "rollback: ssh ... 'cp -a $BAK/admin/* $ADMIN/ && systemctl restart blueferret-admin'"
   fi
 fi
 
